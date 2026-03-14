@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Петров и Партнёры — Юридическая фирма</title>
+  <meta name="description" content="Петров и Партнёры — профессиональная юридическая защита. Гражданское, уголовное, корпоративное, семейное право, недвижимость, трудовые споры.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: #333;
+      background: #fff;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #0D1B2A;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: #0D1B2A;
+      padding: 14px 0;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar__brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .navbar__links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      transition: color 0.25s ease;
+    }
+
+    .navbar__links a:hover {
+      color: #C9A84C;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .btn--gold {
+      background: #C9A84C;
+      color: #0D1B2A;
+      padding: 12px 28px;
+      border-radius: 4px;
+    }
+
+    .btn--gold:hover {
+      background: #b8963e;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: #fff;
+      padding: 16px 40px;
+      border: 2px solid #C9A84C;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    .btn--outline:hover {
+      background: #C9A84C;
+      color: #0D1B2A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(201, 168, 76, 0.3);
+    }
+
+    /* Mobile menu toggle */
+    .navbar__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .navbar__toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .navbar__toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .navbar__toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .navbar__toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: url('images/hero-bg.jpg') center/cover no-repeat;
+      color: #fff;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 27, 42, 0.72);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      padding: 0 24px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 300;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    /* ── Section common ── */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section__label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 12px;
+    }
+
+    .section__title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 20px;
+    }
+
+    .section__desc {
+      max-width: 600px;
+      color: #666;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .section__header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section__header .section__desc {
+      margin: 0 auto;
+    }
+
+    /* ── Practice Areas ── */
+    .practice { background: #f9f9f9; }
+
+    .practice__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .practice__card {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .practice__card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.08);
+    }
+
+    .practice__icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(201, 168, 76, 0.1);
+      border-radius: 8px;
+      margin-bottom: 22px;
+    }
+
+    .practice__icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: #C9A84C;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .practice__card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .practice__card p {
+      font-size: 0.92rem;
+      color: #777;
+      line-height: 1.7;
+    }
+
+    /* ── About ── */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about__image {
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .about__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about__text .section__desc {
+      margin-bottom: 40px;
+    }
+
+    .about__stats {
+      display: flex;
+      gap: 36px;
+    }
+
+    .about__stat {
+      text-align: center;
+    }
+
+    .about__stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #C9A84C;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .about__stat-label {
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Why Us ── */
+    .why-us {
+      position: relative;
+      background: url('images/courthouse.jpg') center/cover no-repeat fixed;
+      color: #fff;
+    }
+
+    .why-us::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 27, 42, 0.82);
+    }
+
+    .why-us .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-us .section__title {
+      color: #fff;
+    }
+
+    .why-us__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .why-us__card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 36px 28px;
+      border-radius: 6px;
+      text-align: center;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .why-us__card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .why-us__card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-us__card h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .why-us__card p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+    }
+
+    /* ── Testimonials ── */
+    .testimonials { background: #f9f9f9; }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial__card {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial__card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13, 27, 42, 0.08);
+    }
+
+    .testimonial__quote {
+      font-size: 2.4rem;
+      color: #C9A84C;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .testimonial__card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial__author {
+      font-weight: 600;
+      color: #0D1B2A;
+      font-size: 0.95rem;
+    }
+
+    .testimonial__role {
+      font-size: 0.82rem;
+      color: #999;
+      margin-top: 2px;
+    }
+
+    /* ── Contact ── */
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact__info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 28px;
+    }
+
+    .contact__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .contact__item-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(201, 168, 76, 0.1);
+      border-radius: 8px;
+    }
+
+    .contact__item-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: #C9A84C;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact__item-label {
+      font-size: 0.82rem;
+      color: #999;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .contact__item-value {
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .contact__form h3 {
+      font-size: 1.3rem;
+      margin-bottom: 28px;
+    }
+
+    .form__group {
+      margin-bottom: 20px;
+    }
+
+    .form__group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .form__group input,
+    .form__group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background: #f9f9f9;
+      color: #333;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form__group input:focus,
+    .form__group textarea:focus {
+      outline: none;
+      border-color: #C9A84C;
+      background: #fff;
+    }
+
+    .form__group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form__submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      border-radius: 4px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #0D1B2A;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 60px 0 0;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer__brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer__tagline {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .footer h4 {
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 18px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .footer__links a {
+      display: block;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      transition: color 0.25s ease;
+    }
+
+    .footer__links a:hover {
+      color: #C9A84C;
+    }
+
+    .footer__bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer__copy {
+      font-size: 0.82rem;
+    }
+
+    .footer__disclaimer {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.35);
+      max-width: 500px;
+      text-align: right;
+    }
+
+    .footer__credits {
+      width: 100%;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 8px;
+    }
+
+    .footer__credits p {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.25);
+      margin-bottom: 4px;
+    }
+
+    .footer__credits a {
+      color: rgba(255, 255, 255, 0.35);
+      transition: color 0.25s ease;
+    }
+
+    .footer__credits a:hover {
+      color: #C9A84C;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .practice__grid { grid-template-columns: repeat(2, 1fr); }
+      .why-us__grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials__grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials__grid .testimonial__card:last-child {
+        grid-column: 1 / -1;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar__links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #0D1B2A;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        transition: right 0.35s ease;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+      }
+
+      .navbar__links.open {
+        right: 0;
+      }
+
+      .navbar__links a {
+        font-size: 1.1rem;
+      }
+
+      .navbar__toggle {
+        display: flex;
+      }
+
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer__disclaimer {
+        text-align: center;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .about__stats {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .practice__grid { grid-template-columns: 1fr; }
+      .why-us__grid { grid-template-columns: 1fr; }
+      .testimonials__grid { grid-template-columns: 1fr; }
+      .testimonials__grid .testimonial__card:last-child {
+        grid-column: auto;
+        max-width: none;
+      }
+
+      .about__stats {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero__title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar__brand">Петров и Партнёры</a>
+      <div class="navbar__links" id="navLinks">
+        <a href="#practice">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#why-us">Практика</a>
+        <a href="#contact">Контакты</a>
+        <a href="#contact" class="btn btn--gold">Консультация</a>
+      </div>
+      <button class="navbar__toggle" id="navToggle" aria-label="Меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">Профессиональная юридическая защита</h1>
+      <p class="hero__subtitle">Более 20 лет мы защищаем права и интересы наших клиентов. Комплексное юридическое сопровождение для частных лиц и бизнеса.</p>
+      <a href="#contact" class="btn btn--outline">Получить консультацию</a>
+    </div>
+  </section>
+
+  <!-- ── Practice Areas ── -->
+  <section class="section practice" id="practice">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Наши услуги</span>
+        <h2 class="section__title">Области практики</h2>
+        <p class="section__desc">Мы оказываем квалифицированную юридическую помощь по широкому спектру правовых вопросов.</p>
+      </div>
+      <div class="practice__grid">
+        <!-- Card 1 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Гражданское право</h3>
+          <p>Защита имущественных и личных неимущественных прав. Сопровождение сделок и разрешение споров.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Уголовное право</h3>
+          <p>Защита на всех стадиях уголовного процесса. Представительство интересов потерпевших и обвиняемых.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Корпоративное право</h3>
+          <p>Юридическое сопровождение бизнеса, регистрация компаний, сделки M&amp;A и корпоративное управление.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Семейное право</h3>
+          <p>Расторжение брака, раздел имущества, алименты, вопросы опеки и усыновления.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Недвижимость</h3>
+          <p>Правовая экспертиза объектов, сопровождение сделок купли-продажи и аренды недвижимости.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="practice__card">
+          <div class="practice__icon">
+            <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+          </div>
+          <h3>Трудовые споры</h3>
+          <p>Защита прав работников и работодателей. Разрешение конфликтов, восстановление на работе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__image">
+          <img src="images/handshake.jpg" alt="Деловое рукопожатие — доверие и партнёрство" loading="lazy">
+        </div>
+        <div class="about__text">
+          <span class="section__label">О фирме</span>
+          <h2 class="section__title">Петров и Партнёры</h2>
+          <p class="section__desc">Мы — команда опытных юристов, объединённых общей целью: предоставить нашим клиентам юридическую защиту высочайшего уровня. С момента основания фирмы мы придерживаемся принципов профессионализма, конфиденциальности и неукоснительной защиты интересов каждого клиента. Наш подход сочетает глубокое знание законодательства с индивидуальным вниманием к деталям каждого дела.</p>
+          <div class="about__stats">
+            <div class="about__stat">
+              <span class="about__stat-number">20+</span>
+              <span class="about__stat-label">лет опыта</span>
+            </div>
+            <div class="about__stat">
+              <span class="about__stat-number">500+</span>
+              <span class="about__stat-label">успешных дел</span>
+            </div>
+            <div class="about__stat">
+              <span class="about__stat-number">3</span>
+              <span class="about__stat-label">офиса в городах</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Us ── -->
+  <section class="section why-us" id="why-us">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Почему мы</span>
+        <h2 class="section__title">Наши преимущества</h2>
+      </div>
+      <div class="why-us__grid">
+        <div class="why-us__card">
+          <span class="why-us__card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <h3>Индивидуальный подход</h3>
+          <p>Каждое дело уникально — мы разрабатываем стратегию с учётом всех обстоятельств вашей ситуации.</p>
+        </div>
+        <div class="why-us__card">
+          <span class="why-us__card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+          <h3>Прозрачные цены</h3>
+          <p>Фиксированная стоимость услуг без скрытых платежей. Вы всегда знаете, за что платите.</p>
+        </div>
+        <div class="why-us__card">
+          <span class="why-us__card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <h3>Результат гарантирован</h3>
+          <p>Высокий процент выигранных дел подтверждает эффективность нашей работы и доверие клиентов.</p>
+        </div>
+        <div class="why-us__card">
+          <span class="why-us__card-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <h3>Оперативность</h3>
+          <p>Быстрое реагирование на обращения и соблюдение всех процессуальных сроков без задержек.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Отзывы клиентов</span>
+        <h2 class="section__title">Нам доверяют</h2>
+        <p class="section__desc">Результаты нашей работы говорят сами за себя.</p>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonial__card">
+          <div class="testimonial__quote">&ldquo;</div>
+          <p>Обратился в фирму по сложному корпоративному спору. Юристы проявили исключительную компетентность и добились полного удовлетворения наших требований в арбитражном суде. Рекомендую как надёжных партнёров.</p>
+          <div class="testimonial__author">Алексей Михайлович Соколов</div>
+          <div class="testimonial__role">Генеральный директор, ООО «СтройИнвест»</div>
+        </div>
+        <div class="testimonial__card">
+          <div class="testimonial__quote">&ldquo;</div>
+          <p>Благодаря профессионализму адвокатов удалось разрешить длительный имущественный спор в мою пользу. Особенно ценю внимательное отношение к деталям и постоянную обратную связь на каждом этапе процесса.</p>
+          <div class="testimonial__author">Елена Владимировна Кузнецова</div>
+          <div class="testimonial__role">Частный клиент</div>
+        </div>
+        <div class="testimonial__card">
+          <div class="testimonial__quote">&ldquo;</div>
+          <p>Наша компания сотрудничает с «Петров и Партнёры» уже более пяти лет. За это время юристы фирмы неоднократно помогали нам в вопросах трудового законодательства и защиты интеллектуальной собственности.</p>
+          <div class="testimonial__author">Дмитрий Андреевич Васильев</div>
+          <div class="testimonial__role">Финансовый директор, АО «ТехноГрупп»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Свяжитесь с нами</span>
+        <h2 class="section__title">Контакты</h2>
+        <p class="section__desc">Запишитесь на консультацию или задайте вопрос — мы ответим в течение рабочего дня.</p>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__info">
+          <h3>Наш офис</h3>
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Адрес</div>
+              <div class="contact__item-value">г. Москва, ул. Пречистенка, д. 12, стр. 1</div>
+            </div>
+          </div>
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Телефон</div>
+              <div class="contact__item-value">+7 (495) 123-45-67</div>
+            </div>
+          </div>
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Email</div>
+              <div class="contact__item-value">info@petrov-partners.ru</div>
+            </div>
+          </div>
+          <div class="contact__item">
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Часы работы</div>
+              <div class="contact__item-value">Пн–Пт: 9:00–19:00<br>Сб: 10:00–15:00</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact__form">
+          <h3>Напишите нам</h3>
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <div class="form__group">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+            </div>
+            <div class="form__group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form__group">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" placeholder="Опишите вашу ситуацию" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold form__submit">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">Петров и Партнёры</div>
+          <p class="footer__tagline">Ваши интересы — наш приоритет.</p>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.45); max-width:360px; line-height:1.7;">Юридическая фирма полного цикла. Профессиональная защита ваших прав и интересов с 2004 года.</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <div class="footer__links">
+            <a href="#practice">Услуги</a>
+            <a href="#about">О нас</a>
+            <a href="#why-us">Практика</a>
+            <a href="#testimonials">Отзывы</a>
+            <a href="#contact">Контакты</a>
+          </div>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <div class="footer__links">
+            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            <a href="mailto:info@petrov-partners.ru">info@petrov-partners.ru</a>
+            <a>г. Москва, ул. Пречистенка, 12</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2024 Петров и Партнёры. Все права защищены.</p>
+        <p class="footer__disclaimer">Информация на сайте не является юридической консультацией. Для получения квалифицированной помощи обратитесь к нашим специалистам.</p>
+        <div class="footer__credits">
+          <p>Фотографии: <a href="https://unsplash.com/@michael75?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Michael</a>, <a href="https://unsplash.com/@cheungyin?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Cheung Yin</a>, <a href="https://unsplash.com/@rockstaar_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Rock Staar</a> / <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu ──
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ── Close mobile menu on outside click ──
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        navToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      }
+    });
+
+    // ── Form submit ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form__submit');
+      btn.textContent = 'Заявка отправлена!';
+      btn.style.background = '#2a7d4f';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Отправить заявку';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+      return false;
+    }
+
+    // ── Scroll reveal ──
+    const revealElements = document.querySelectorAll('.practice__card, .why-us__card, .testimonial__card, .about__grid, .contact__grid');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
